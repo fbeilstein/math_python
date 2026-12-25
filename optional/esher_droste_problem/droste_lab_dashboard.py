@@ -329,7 +329,7 @@ class DrosteLabDashboard(tk.Tk):
                 self.change_source()
             if self.demo_process is not None and self.demo_process.poll() is None:
                 self.demo_process.terminate()
-            self.demo_process = subprocess.Popen([sys.executable, "esher_droste_video.py"])
+            self.demo_process = subprocess.Popen([sys.executable, os.path.join(base_dir, "esher_droste_video.py")], cwd=base_dir)
         except Exception as e:
             messagebox.showerror("Execution Error", f"Failed to launch esher_droste_video.py:\n{e}")
 
