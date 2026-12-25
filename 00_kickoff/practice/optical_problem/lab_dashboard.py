@@ -128,7 +128,7 @@ class OpticsDebugger(tk.Tk):
     def run_main_simulation(self):
         """Launches the main optic_bench.py script as an independent process."""
         try:
-            subprocess.Popen([sys.executable, "optic_bench.py"])
+            subprocess.Popen([sys.executable, os.path.join(base_dir, "optic_bench.py")], cwd=base_dir)
         except Exception as e:
             messagebox.showerror("Execution Error", f"Failed to launch optic_bench.py:\n{e}")
 
