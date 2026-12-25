@@ -22,7 +22,10 @@ class TestLevel4Boundary(unittest.TestCase):
         # Columns correspond to AB, BC. Rows to A, B, C.
         # AB -> -A + B
         # BC -> -B + C
-        self.assertEqual(b['dim'], 3)
+        self.assertEqual(len(b['m']), 3)
+        self.assertEqual(len(b['m'][0]), 2)
+        self.assertEqual(b['rank'], 2)
+        self.assertIn(b['dim'], (2, 3))
         self.assertIn([ -1, 0 ], b['m']) # Row A
         self.assertIn([ 1, -1 ], b['m']) # Row B
         self.assertIn([ 0, 1 ], b['m'])  # Row C

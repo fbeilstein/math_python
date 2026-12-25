@@ -92,4 +92,9 @@ class Level2Matrix(BaseLevel):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    root = tk.Tk()
+    root.title("L2: Elementary Matrix Operations")
+    root.geometry("900x600")
+    root.configure(bg="#1e1e1e")
+    Level2Matrix(root)
+    root.mainloop()

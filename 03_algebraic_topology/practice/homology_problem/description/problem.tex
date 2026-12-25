@@ -43,7 +43,7 @@ Consider the files given.
 \toprule
 \textcolor{blue}{Filename} & \textcolor{blue}{Purpose} \\ \midrule
 \multicolumn{2}{@{}l}{\textbf{Direct Interaction}} \\ \midrule
-\lstinline|implementation_tasks.py| & \textcolor{red}{Here you write your code.} Contains the core algebraic topology logic (boundary matrices, Smith Normal Form, Homology) intended for student implementation. You can add your own \lstinline|unittest.TestCase| classes at the bottom and run \lstinline|python implementation_tasks.py| to execute them. You can add your own \lstinline|unittest.TestCase| classes at the bottom and run \lstinline|python implementation_tasks.py| to execute them. \\
+\lstinline|implementation_tasks.py| & \textcolor{red}{Here you write your code.} Contains the core algebraic topology logic (boundary matrices, Smith Normal Form, Homology) intended for student implementation. You can add your own \lstinline|unittest.TestCase| classes at the bottom and run \lstinline|python implementation_tasks.py| to execute them. \\
 \lstinline|lab_dashboard.py| & \textcolor{red}{This file you run.} A dedicated educational sandbox for debugging individual algebra and topology levels through an interactive UI. \\
 \lstinline|homology_explorer.py| & \textbf{May be run standalone after you solve levels 1-5.} The main visual topology engine; allows for the creation and dynamic gluing of simplicial complexes, and computes their Homology Groups on the fly. \\
 \lstinline|levels/level_*.py| & Interactive graphical sandbox for each specific problem. \textbf{Can be run standalone} with \lstinline|python levels/level_*.py| for visual debugging. \\ \midrule
@@ -91,7 +91,7 @@ class TestMyMath(unittest.TestCase):
 \end{lstlisting}
 You can run these tests anytime by executing \lstinline|python implementation_tasks.py| in your terminal. This is completely optional, but highly recommended for debugging tricky edge cases.
 
-Now proceed with the following problems. First solve the math part so you understand the underlying algorithms. Then implement. After implementation press "Reload \& Retest" button and see if the bulb near the appropriate task becomes green, if not there are probably some issues with your implementation. Click the button with the appropriate task to use the interactive visual debugger to help track down bugs.
+Now proceed with the following problems. First solve the math part so you understand the underlying algorithms. Then implement. After implementation, click "Reload Code" in the dashboard and select the corresponding level button to verify your implementation in the interactive visual debugger.
 
 
 
@@ -139,7 +139,7 @@ Therefore, the Bézout coefficients are $x = -3$, $y = 10$, and $g = 2$.
 \bottomrule
 \end{tabular}
 \end{center}
-\textbf{Test:} Press "Reload \& Retest" button. Use the "L1 Extended GCD" button in the visual debugger to manually test pairs of numbers.
+\textbf{Test:} Click "Reload Code" in the dashboard, then use the "L1 Extended GCD" button in the visual debugger to manually test pairs of numbers.
 
 
 \section*{Problem 2: Elementary Matrix Operations}
@@ -165,7 +165,7 @@ Suppose we want to clear the first element of $\text{Row}_i$ using $\text{Row}_0
 
 \textbf{Hint for clear\_column(m):} Iterate through the first column. For any non-zero element $m_{i0}$, use \lstinline|z_gcdex(m_{00}, m_{i0})| to find $(x, y, g)$, and apply the operations from the worked example across the entire row.
 
-\textbf{Test:} Press "Reload \& Retest". Use the "L2 Matrix Operations" button in the debugger to manually type a matrix and test your clearing functions.
+\textbf{Test:} Click "Reload Code" in the dashboard, then use the "L2 Matrix Operations" button in the debugger to manually type a matrix and test your clearing functions.
 
 
 
@@ -208,7 +208,7 @@ The invariant factors are $1$ and $2$.
 
 \textbf{Hint:} Use a recursive approach. Bring a non-zero element to the top-left, call \lstinline|clear_column| and \lstinline|clear_row| until the pivot is isolated. If the resulting diagonal does not satisfy $a_i \mid a_{i+1}$, add the offending column to the previous column and repeat the clearing process. Finally, recurse on the remaining lower-right submatrix.
 
-\textbf{Test:} Press "Reload \& Retest". Select "L3 Smith Normal Form" in the debugger. Draw some triangles to automatically generate a boundary matrix and observe your SNF algorithm diagonalizing it in real-time.
+\textbf{Test:} Click "Reload Code" in the dashboard, then select "L3 Smith Normal Form" in the debugger. Draw some triangles to automatically generate a boundary matrix and observe your SNF algorithm diagonalizing it in real-time.
 
 
 

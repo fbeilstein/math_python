@@ -204,7 +204,7 @@ def calculate_boundary(chain, all_simplices_lower_dim): #contains solution
     
     Returns a dictionary containing:
     - 'm': The boundary matrix (list of lists)
-    - 'dim': Number of columns (length of chain)
+    - 'dim': Number of rows in the boundary matrix (number of lower-dim simplices)
     - 'rank': Rank of the matrix
     - 'smith_invs': Smith Normal Form invariants
     - 'torsion': Torsion coefficients

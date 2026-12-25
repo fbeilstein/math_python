@@ -74,4 +74,9 @@ class Level5Homology(MeshEditorLevel):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    root = tk.Tk()
+    root.title("L5: Homology Computation")
+    root.geometry("1200x800")
+    root.configure(bg="#1e1e1e")
+    Level5Homology(root)
+    root.mainloop()

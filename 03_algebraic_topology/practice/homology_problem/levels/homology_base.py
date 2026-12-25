@@ -20,7 +20,7 @@ class Alphabet:
     def get_label(self):
         return self.labels.pop() if self.labels else '?'
     def return_label(self, label):
-        if label != '?':
+        if label != '?' and label not in self.labels:
             self.labels.append(label)
 
 class Vertex:
@@ -95,6 +95,12 @@ class MeshEditorLevel(BaseLevel):
     def destroy(self):
         if self.draw_loop_id:
             self.after_cancel(self.draw_loop_id)
+            self.draw_loop_id = None
+        try:
+            self.unbind_all("<KeyRelease-Control_L>")
+            self.unbind_all("<KeyRelease-Control_R>")
+        except tk.TclError:
+            pass
         super().destroy()
 
     def toggle_labels(self):
@@ -180,8 +186,9 @@ class MeshEditorLevel(BaseLevel):
     def glue(self, x_idx, y_idx):
         vt_x = self.triangles[x_idx[0]].vertices[x_idx[1]]
         vt_y = self.triangles[y_idx[0]].vertices[y_idx[1]]
+        old_label = vt_y.label
         vt_y.label = vt_x.label
-        self.return_label_if_poss(vt_y.label)
+        self.return_label_if_poss(old_label)
 
     def change_all_v1_to_v2(self, v1, v2):
         if v1 is v2: return

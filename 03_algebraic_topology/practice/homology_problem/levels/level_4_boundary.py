@@ -70,4 +70,9 @@ class Level4Boundary(MeshEditorLevel):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    root = tk.Tk()
+    root.title("L4: Boundary Matrices")
+    root.geometry("1200x800")
+    root.configure(bg="#1e1e1e")
+    Level4Boundary(root)
+    root.mainloop()

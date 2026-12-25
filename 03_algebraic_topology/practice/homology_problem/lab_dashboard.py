@@ -45,15 +45,9 @@ class HomologyDebugger(tk.Tk):
             5: ("Homology Computation", "level_5_homology", "Level5Homology")
         }
         
-        self.status_indicators = {}
         for num, (name, mod, cls) in self.tasks.items():
             frame = tk.Frame(self.sidebar, bg="#252526")
             frame.pack(fill="x", pady=4, padx=10)
-            
-            ind = tk.Canvas(frame, width=15, height=15, highlightthickness=0, bg="#252526")
-            ind.pack(side="left", padx=5)
-            light = ind.create_oval(2, 2, 13, 13, fill="gray")
-            self.status_indicators[num] = (ind, light)
             
             tk.Button(frame, text=f"L{num} {name}", width=25, font=("Arial", 9),
                        command=lambda n=num: self.switch_sandbox(n)).pack(side="left")
@@ -95,12 +89,14 @@ class HomologyDebugger(tk.Tk):
         if not self.force_reload_core():
             return
 
-        # Destroy current level widgets
+        # Destroy current level cleanly before clearing any remaining widgets
+        if self.current_handler is not None:
+            if hasattr(self.current_handler, 'destroy'):
+                self.current_handler.destroy()
+            self.current_handler = None
+
         for widget in self.main_container.winfo_children():
             widget.destroy()
-
-        if self.current_handler is not None and hasattr(self.current_handler, 'destroy'):
-            self.current_handler.destroy()
 
         try:
             name, mod_name, class_name = self.tasks[level_num]
@@ -111,7 +107,6 @@ class HomologyDebugger(tk.Tk):
             self.current_handler = level_class(parent=self.main_container)
             
             self.current_lvl_num = level_num
-            self.refresh_tests([(level_num, self.tasks[level_num])]) 
             
         except Exception as e:
             messagebox.showerror("Module Error", f"Failed to load Level {level_num}:\n{e}")
@@ -119,7 +114,7 @@ class HomologyDebugger(tk.Tk):
 
     def run_main_simulation(self):
         try:
-            subprocess.Popen([sys.executable, "homology_explorer.py"])
+            subprocess.Popen([sys.executable, os.path.join(base_dir, "homology_explorer.py")], cwd=base_dir)
         except Exception as e:
             messagebox.showerror("Execution Error", f"Failed to launch homology_explorer.py:\n{e}")
 

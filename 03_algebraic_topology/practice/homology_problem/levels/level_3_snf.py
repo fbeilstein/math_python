@@ -70,4 +70,9 @@ class Level3SNF(MeshEditorLevel):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    root = tk.Tk()
+    root.title("L3: Smith Normal Form")
+    root.geometry("1200x800")
+    root.configure(bg="#1e1e1e")
+    Level3SNF(root)
+    root.mainloop()

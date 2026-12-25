@@ -61,4 +61,9 @@ class Level1GCD(BaseLevel):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    root = tk.Tk()
+    root.title("L1: Extended Euclidean Algorithm")
+    root.geometry("900x600")
+    root.configure(bg="#1e1e1e")
+    Level1GCD(root)
+    root.mainloop()
