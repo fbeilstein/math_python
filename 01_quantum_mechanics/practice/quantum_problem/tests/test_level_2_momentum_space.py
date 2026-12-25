@@ -11,12 +11,13 @@ import implementation_tasks as tasks
 class TestLevel2MomentumSpace(unittest.TestCase):
 
     def setUp(self):
+        N  = 2048
         L  = 10.0
-        self.x  = np.linspace(0, L, 2048, endpoint=False)
+        self.x  = np.linspace(0, L, N, endpoint=False)
         self.dx = self.x[1] - self.x[0]
         self.k0 = 5.0
-        psi = tasks.gaussian_packet(self.x, L / 2, 0.8, self.k0)
-        self.k, self.phi = tasks.momentum_wavefunction(psi, self.dx)
+        self.psi = tasks.gaussian_packet(N, self.dx, 0.0, L / 2, 0.8, self.k0)
+        self.k, self.phi = tasks.to_momentum_space(self.psi, self.dx)
 
     def test_returns_two_arrays(self):
         self.assertIsInstance(self.k,   np.ndarray, "First return value must be k (numpy array).")
@@ -36,6 +37,11 @@ class TestLevel2MomentumSpace(unittest.TestCase):
         peak_k = self.k[np.argmax(np.abs(self.phi)**2)]
         self.assertAlmostEqual(peak_k, self.k0, delta=0.5,
                                msg="Momentum-space peak must be near k0.")
+
+    def test_position_roundtrip(self):
+        psi_rec = tasks.to_position_space(self.phi, self.dx)
+        np.testing.assert_allclose(psi_rec, self.psi, atol=1e-6,
+                                   err_msg="to_position_space must invert to_momentum_space.")
 
 
 # ============================================================
