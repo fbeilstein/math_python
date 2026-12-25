@@ -31,7 +31,7 @@ Schedule: TBA
 ### Module 3: Algebraic Topology
 - **Lecture:** [Algebraic Topology](https://fbeilstein.github.io/math_python/03_algebraic_topology/lectures/algebraic_topology.html)
 - **Warm-up:** [Topological Game](https://github.com/fbeilstein/math_python/releases/download/topo_v1/tron_problem.zip)
-- **Practice:** [Compute Homologies](https://github.com/fbeilstein/math_python/releases/download/homology_v0/homology_problem.zip)
+- **Practice:** [Compute Homologies](https://github.com/fbeilstein/math_python/releases/download/homology_v1/homology_problem.zip)
 - **Optional:** [TDA classification (gudhi)](https://github.com/fbeilstein/math_python/releases/download/gudhi_v0/wasserstein_classifier_problem.zip)
 
 ---
