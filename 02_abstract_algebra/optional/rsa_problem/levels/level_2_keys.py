@@ -61,4 +61,9 @@ class Level2Keys(BaseLevel):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    root = tk.Tk()
+    root.title("L2: RSA Key Generation")
+    root.geometry("900x700")
+    root.configure(bg="#1e1e1e")
+    Level2Keys(root)
+    root.mainloop()

@@ -74,4 +74,9 @@ class Level3Encrypt(BaseLevel):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    root = tk.Tk()
+    root.title("L3: Fast Modular Exponentiation")
+    root.geometry("900x650")
+    root.configure(bg="#1e1e1e")
+    Level3Encrypt(root)
+    root.mainloop()

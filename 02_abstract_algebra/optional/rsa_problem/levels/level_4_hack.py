@@ -116,4 +116,9 @@ class Level4Hack(BaseLevel):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    root = tk.Tk()
+    root.title("L4: Hacking RSA")
+    root.geometry("950x750")
+    root.configure(bg="#1e1e1e")
+    Level4Hack(root)
+    root.mainloop()

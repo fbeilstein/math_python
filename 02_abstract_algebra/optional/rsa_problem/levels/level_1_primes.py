@@ -69,4 +69,9 @@ class Level1Primes(BaseLevel):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    root = tk.Tk()
+    root.title("L1: Miller-Rabin Primality Test")
+    root.geometry("900x600")
+    root.configure(bg="#1e1e1e")
+    Level1Primes(root)
+    root.mainloop()
